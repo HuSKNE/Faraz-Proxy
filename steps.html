@@ -583,7 +583,127 @@
                 scroll-behavior: auto !important;
             }
         }
-    </style>
+    
+/* =========================
+   HOW TO GET KEY (inline video player, bottom of page)
+========================== */
+
+.video-section {
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,215,0,0.12);
+}
+
+.video-heading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    color: #FFD700;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.video-heading .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #FFD700;
+    box-shadow: 0 0 8px #FFD700;
+}
+
+.video-sub {
+    margin: -6px 0 13px;
+    color: #a99a68;
+    font-size: 11.5px;
+}
+
+.video-frame {
+    position: relative;
+    width: 100%;
+    max-width: 230px;
+    margin: 0 auto;
+    aspect-ratio: 9 / 16;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #000;
+    border: 1px solid rgba(255,215,0,0.26);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+    cursor: pointer;
+}
+
+.video-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    opacity: 0.75;
+    transition: opacity .25s ease, transform .4s ease;
+}
+
+.video-frame:hover img {
+    opacity: 0.9;
+    transform: scale(1.03);
+}
+
+.video-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.video-play-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #FFE566, #D4AF37);
+    box-shadow: 0 0 24px rgba(255,215,0,0.55);
+    animation: videoPulse 2.2s ease-in-out infinite;
+}
+
+.video-play-btn svg { width: 21px; height: 21px; fill: #1a1300; margin-left: 3px; }
+
+@keyframes videoPulse {
+    0%, 100% { box-shadow: 0 0 16px rgba(255,215,0,0.3); }
+    50% { box-shadow: 0 0 28px rgba(255,215,0,0.6); }
+}
+
+.video-frame-label {
+    position: absolute;
+    left: 12px;
+    bottom: 10px;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .video-play-btn { animation: none !important; }
+}
+
+.video-fallback {
+    display: block;
+    margin-top: 10px;
+    text-align: center;
+    color: #a99a68;
+    font-size: 11px;
+    text-decoration: underline;
+}
+
+.video-fallback:hover { color: #FFD700; }
+
+</style>
 </head>
 
 <body>
@@ -729,6 +849,23 @@
 
             </div>
 
+            <div class="video-section">
+                <div class="video-heading"><span class="dot"></span>How To Get Key</div>
+                <p class="video-sub">Confused? Watch this quick video guide below.</p>
+
+                <div class="video-frame" id="videoFrame" onclick="playHowToVideo()">
+                    <img src="https://i.ytimg.com/vi/9WehOgwlQOM/hqdefault.jpg" alt="How To Get Key video thumbnail" loading="lazy">
+                    <span class="video-play-btn">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                    </span>
+                    <span class="video-frame-label">Tap to play</span>
+                </div>
+
+                <a class="video-fallback" href="https://youtube.com/shorts/9WehOgwlQOM" target="_blank" rel="noopener noreferrer">
+                    Video play nahi ho raha? Open on YouTube &rsaquo;
+                </a>
+            </div>
+
         </section>
 
         <div class="footer">
@@ -737,5 +874,13 @@
 
     </main>
 
+<script>
+    function playHowToVideo() {
+        const box = document.getElementById('videoFrame');
+        if (!box || box.dataset.loaded) return;
+        box.dataset.loaded = "1";
+        box.innerHTML = '<iframe src="https://www.youtube.com/embed/9WehOgwlQOM?autoplay=1&rel=0" title="How To Get Key" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+    }
+</script>
 </body>
 </html>
