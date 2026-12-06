@@ -585,123 +585,72 @@
         }
     
 /* =========================
-   HOW TO GET KEY (inline video player, bottom of page)
+   HOW TO GET KEY (video help card)
 ========================== */
 
-.video-section {
-    margin-top: 22px;
-    padding-top: 20px;
-    border-top: 1px solid rgba(255,215,0,0.12);
-}
-
-.video-heading {
+.video-card {
     display: flex;
     align-items: center;
-    gap: 8px;
-    margin-bottom: 12px;
-    color: #FFD700;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 1px;
-}
-
-.video-heading .dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: #FFD700;
-    box-shadow: 0 0 8px #FFD700;
-}
-
-.video-sub {
-    margin: -6px 0 13px;
-    color: #a99a68;
-    font-size: 11.5px;
-}
-
-.video-frame {
-    position: relative;
-    width: 100%;
-    max-width: 230px;
-    margin: 0 auto;
-    aspect-ratio: 9 / 16;
-    border-radius: 20px;
-    overflow: hidden;
-    background: #000;
+    gap: 13px;
+    margin-bottom: 18px;
+    padding: 13px 14px;
+    border-radius: 14px;
+    text-decoration: none;
+    background: linear-gradient(135deg, rgba(255,215,0,0.10), rgba(184,134,11,0.05));
     border: 1px solid rgba(255,215,0,0.26);
-    box-shadow: 0 15px 40px rgba(0,0,0,0.5);
-    cursor: pointer;
+    transition: transform .25s ease, border-color .25s ease, background .25s ease;
 }
 
-.video-frame img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    opacity: 0.75;
-    transition: opacity .25s ease, transform .4s ease;
+.video-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255,215,0,0.5);
+    background: linear-gradient(135deg, rgba(255,215,0,0.16), rgba(184,134,11,0.08));
 }
 
-.video-frame:hover img {
-    opacity: 0.9;
-    transform: scale(1.03);
-}
-
-.video-frame iframe {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    border: 0;
-}
-
-.video-play-btn {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 58px;
-    height: 58px;
+.video-play {
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     background: linear-gradient(135deg, #FFE566, #D4AF37);
-    box-shadow: 0 0 24px rgba(255,215,0,0.55);
+    box-shadow: 0 0 18px rgba(255,215,0,0.35);
     animation: videoPulse 2.2s ease-in-out infinite;
 }
 
-.video-play-btn svg { width: 21px; height: 21px; fill: #1a1300; margin-left: 3px; }
+.video-play svg { width: 17px; height: 17px; fill: #1a1300; margin-left: 2px; }
 
 @keyframes videoPulse {
-    0%, 100% { box-shadow: 0 0 16px rgba(255,215,0,0.3); }
-    50% { box-shadow: 0 0 28px rgba(255,215,0,0.6); }
+    0%, 100% { box-shadow: 0 0 14px rgba(255,215,0,0.25); }
+    50% { box-shadow: 0 0 22px rgba(255,215,0,0.5); }
 }
 
-.video-frame-label {
-    position: absolute;
-    left: 12px;
-    bottom: 10px;
+.video-text { flex: 1; min-width: 0; }
+
+.video-title {
     color: #fff;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 800;
-    text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+    letter-spacing: .2px;
+    margin-bottom: 2px;
+}
+
+.video-sub {
+    color: #a99a68;
+    font-size: 11px;
+}
+
+.video-arrow {
+    flex: 0 0 auto;
+    color: #FFD700;
+    font-size: 16px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .video-play-btn { animation: none !important; }
+    .video-play { animation: none !important; }
 }
-
-.video-fallback {
-    display: block;
-    margin-top: 10px;
-    text-align: center;
-    color: #a99a68;
-    font-size: 11px;
-    text-decoration: underline;
-}
-
-.video-fallback:hover { color: #FFD700; }
 
 </style>
 </head>
@@ -799,6 +748,18 @@
 
             </div>
 
+            <!-- How To Get Key: video help -->
+            <a class="video-card" href="https://youtube.com/shorts/9WehOgwlQOM?si=ZhQ_oL2F3U_wV-mg" target="_blank" rel="noopener noreferrer">
+                <span class="video-play">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                </span>
+                <span class="video-text">
+                    <div class="video-title">How To Get Key (Watch Video)</div>
+                    <div class="video-sub">Confused? 30-second video guide</div>
+                </span>
+                <span class="video-arrow">&rsaquo;</span>
+            </a>
+
             <!-- Existing Redirect -->
             <button
                 class="btn"
@@ -849,23 +810,6 @@
 
             </div>
 
-            <div class="video-section">
-                <div class="video-heading"><span class="dot"></span>How To Get Key</div>
-                <p class="video-sub">Confused? Watch this quick video guide below.</p>
-
-                <div class="video-frame" id="videoFrame" onclick="playHowToVideo()">
-                    <img src="https://i.ytimg.com/vi/9WehOgwlQOM/hqdefault.jpg" alt="How To Get Key video thumbnail" loading="lazy">
-                    <span class="video-play-btn">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-                    </span>
-                    <span class="video-frame-label">Tap to play</span>
-                </div>
-
-                <a class="video-fallback" href="https://youtube.com/shorts/9WehOgwlQOM" target="_blank" rel="noopener noreferrer">
-                    Video play nahi ho raha? Open on YouTube &rsaquo;
-                </a>
-            </div>
-
         </section>
 
         <div class="footer">
@@ -874,13 +818,5 @@
 
     </main>
 
-<script>
-    function playHowToVideo() {
-        const box = document.getElementById('videoFrame');
-        if (!box || box.dataset.loaded) return;
-        box.dataset.loaded = "1";
-        box.innerHTML = '<iframe src="https://www.youtube.com/embed/9WehOgwlQOM?autoplay=1&rel=0" title="How To Get Key" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
-    }
-</script>
 </body>
 </html>
